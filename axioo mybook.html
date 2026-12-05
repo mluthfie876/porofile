@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Axioo MyBook - Muhammad Luthfie Hiqmah</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: "Poppins", Arial, Helvetica, sans-serif;
+            background: #f4f7fc;
+            color: #172033;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1380px;
+            margin: auto;
+        }
+
+        /* HEADER MODERN */
+        header {
+            position: relative;
+            min-height: 210px;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(5, 20, 45, 0.94),
+                    rgba(13, 60, 115, 0.82),
+                    rgba(20, 100, 190, 0.55)
+                ),
+                url("2-18.jpg") center/cover no-repeat;
+            border-radius: 12px;
+            overflow: hidden;
+            color: white;
+            box-shadow: 0 8px 25px rgba(10, 40, 80, 0.2);
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -170px;
+            right: 8%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 35px rgba(255, 255, 255, 0.04),
+                0 0 0 70px rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+
+        .header-title {
+            height: 155px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: clamp(25px, 3.5vw, 43px);
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 16px;
+            color: #dceaff;
+            letter-spacing: 0.5px;
+        }
+
+        /* NAVIGASI */
+        nav {
+            min-height: 55px;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            background: rgba(3, 15, 35, 0.78);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            z-index: 2;
+        }
+
+        nav a {
+            flex: 1;
+            min-width: 130px;
+            padding: 0 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 9px;
+            color: #e3edff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav a i {
+            font-size: 16px;
+            color: #78b4ff;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: white;
+            background: rgba(40, 123, 255, 0.18);
+            border-bottom-color: #49a0ff;
+        }
+
+        nav a:hover i {
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* KONTEN UTAMA */
+        main {
+            max-width: 1170px;
+            margin: 17px auto 0;
+            background: white;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 3px 20px rgba(20, 50, 90, 0.08);
+            padding: 28px;
+        }
+
+        .breadcrumb {
+            color: #6480a3;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        .breadcrumb a {
+            color: #6480a3;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #287bff;
+        }
+
+        .breadcrumb i {
+            margin: 0 8px;
+        }
+
+        .page-heading {
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 30px;
+            font-weight: 800;
+            color: #172033;
+            margin-bottom: 5px;
+        }
+
+        .section-description {
+            color: #7186a2;
+            font-size: 15px;
+            margin-bottom: 17px;
+        }
+
+        .blue-line {
+            width: 59px;
+            height: 4px;
+            background: #287bff;
+            border-radius: 5px;
+            margin-bottom: 18px;
+        }
+
+        /* KARTU PRODUK */
+        .product-card {
+            display: grid;
+            grid-template-columns: 36% 64%;
+            border: 1px solid #e1eaf6;
+            border-radius: 10px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 5px 18px rgba(20, 50, 90, 0.04);
+        }
+
+        .product-image {
+            padding: 22px;
+            background: linear-gradient(145deg, #f8fbff, #edf3fa);
+            border-right: 1px solid #e1eaf6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 320px;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .image-caption {
+            margin-top: 12px;
+            padding: 6px 15px;
+            background: #e5efff;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #1768df;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e0ecff;
+            color: #1768df;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-info h2 {
+            font-size: 23px;
+            color: #1768df;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        /* SPESIFIKASI */
+        .spec-row {
+            display: grid;
+            grid-template-columns: 135px 1fr;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e8eef6;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .spec-label i {
+            width: 23px;
+            font-size: 15px;
+            color: #287bff;
+        }
+
+        .spec-value {
+            color: #425d80;
+        }
+
+        /* CATATAN */
+        .note {
+            display: flex;
+            gap: 17px;
+            align-items: flex-start;
+            margin-top: 22px;
+            padding: 20px;
+            background: #f0f6ff;
+            border: 1px solid #dfebff;
+            border-left: 4px solid #287bff;
+            border-radius: 9px;
+            color: #527dbb;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .note > i {
+            font-size: 25px;
+            color: #4387ff;
+            margin-top: 3px;
+        }
+
+        .note strong {
+            display: block;
+            color: #1768df;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        /* PRODUK LAINNYA */
+        .other-title {
+            font-size: 22px;
+            color: #172033;
+            margin: 30px 0 15px;
+        }
+
+        .other-products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .other-card {
+            min-height: 115px;
+            padding: 18px 10px;
+            border: 1px solid #e1eaf6;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #17365d;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .other-card:hover {
+            border-color: #287bff;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(40, 123, 255, 0.12);
+            color: #1768df;
+        }
+
+        .other-card i {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #edf4ff;
+            color: #4387ff;
+            border-radius: 50%;
+            font-size: 20px;
+        }
+
+        /* FOOTER MODERN */
+        footer {
+            margin: 0 auto;
+            background: #07111f;
+            color: #94a3b8;
+            padding: 45px 7% 20px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 50px;
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        .footer-brand h2 {
+            color: white;
+            font-size: 23px;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand h2 i {
+            color: #49a0ff;
+            margin-right: 8px;
+        }
+
+        .footer-brand p {
+            max-width: 430px;
+            font-size: 13px;
+            line-height: 1.9;
+            color: #94a3b8;
+        }
+
+        .footer-info h3 {
+            color: white;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .footer-info p {
+            font-size: 13px;
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        .footer-info i {
+            width: 22px;
+            color: #60a5fa;
+        }
+
+        .copyright {
+            max-width: 1120px;
+            margin: 30px auto 0;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .copyright strong {
+            color: #cbd5e1;
+        }
+
+        /* RESPONSIVE TABLET DAN HP */
+        @media (max-width: 900px) {
+            .product-card {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                border-right: none;
+                border-bottom: 1px solid #e1eaf6;
+            }
+
+            .product-image img {
+                height: 280px;
+            }
+
+            .other-products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                padding: 8px;
+            }
+
+            header {
+                min-height: auto;
+                border-radius: 9px;
+            }
+
+            .header-title {
+                height: 125px;
+                padding: 12px;
+            }
+
+            header h1 {
+                font-size: 24px;
+                letter-spacing: 1px;
+            }
+
+            header p {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            nav {
+                height: auto;
+            }
+
+            nav a {
+                flex: 1 1 33.33%;
+                min-width: 0;
+                min-height: 45px;
+                padding: 8px 4px;
+                gap: 5px;
+                font-size: 10px;
+            }
+
+            nav a i {
+                font-size: 13px;
+            }
+
+            main {
+                margin-top: 12px;
+                padding: 17px;
+            }
+
+            .breadcrumb {
+                font-size: 12px;
+            }
+
+            .section-title {
+                font-size: 24px;
+            }
+
+            .section-description {
+                font-size: 13px;
+            }
+
+            .product-image {
+                padding: 15px;
+            }
+
+            .product-image img {
+                height: 235px;
+            }
+
+            .product-info {
+                padding: 18px;
+            }
+
+            .product-info h2 {
+                font-size: 20px;
+            }
+
+            .spec-row {
+                grid-template-columns: 105px 1fr;
+                gap: 8px;
+                font-size: 12px;
+            }
+
+            .note {
+                padding: 15px;
+                gap: 12px;
+            }
+
+            .other-title {
+                font-size: 19px;
+            }
+
+            .other-products {
+                gap: 10px;
+            }
+
+            .other-card {
+                min-height: 100px;
+                font-size: 11px;
+            }
+
+            footer {
+                padding: 32px 20px 18px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .footer-brand h2 {
+                font-size: 21px;
+            }
+
+            .copyright {
+                margin-top: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-title">
+            <h1>JENIS-JENIS LAPTOP AXIOO</h1>
+            <p>Eksplorasi jajaran laptop berkualitas buatan Indonesia</p>
+        </div>
+
+        <!-- MENU NAVIGASI -->
+        <nav>
+            <a href="axioo hype.html">
+                <i class="fa-solid fa-bolt"></i>
+                AXIOO HYPE
+            </a>
+
+            <a href="axioo z.html">
+                <i class="fa-solid fa-laptop"></i>
+                AXIOO Z
+            </a>
+
+            <a href="axioo saga.html">
+                <i class="fa-solid fa-briefcase"></i>
+                AXIOO SAGA
+            </a>
+
+            <a href="axioo mybook.html" class="active">
+                <i class="fa-solid fa-book-open"></i>
+                AXIOO MYBOOK
+            </a>
+
+            <a href="axioo pongoo.html">
+                <i class="fa-solid fa-gamepad"></i>
+                AXIOO PONGO
+            </a>
+        </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main>
+
+        <div class="breadcrumb">
+            <a href="index.html">
+                <i class="fa-solid fa-house"></i>
+                Beranda
+            </a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <strong>Axioo MyBook</strong>
+        </div>
+
+        <div class="page-heading">
+            <h1 class="section-title">AXIOO MYBOOK</h1>
+            <p class="section-description">
+                Laptop modern dengan performa tinggi untuk produktivitas dan hiburan.
+            </p>
+        </div>
+
+        <div class="blue-line"></div>
+
+        <!-- FOTO DAN SPESIFIKASI -->
+        <div class="product-card">
+
+            <div class="product-image">
+                <img src="mybook 2.jpg" alt="Laptop Axioo MyBook Hype 5">
+                <span class="image-caption">Axioo MyBook Hype 5</span>
+            </div>
+
+            <div class="product-info">
+                <span class="badge">PRODUK UNGGULAN</span>
+
+                <h2>Spesifikasi AXIOO MyBook Hype 5 AMD X5</h2>
+
+                <div class="spec-row">
+                    <div class="spec-label">
+                        <i class="fa-solid fa-microchip"></i> CPU
+                    </div>
+                    <div class="spec-value">
+                        AMD Ryzen 5 5560U, 6 Core / 12 Thread.
+                    </div>
+                </div>
+
+                <div class="spec-row">
+                    <div class="spec-label">
+                        <i class="fa-solid fa-gamepad"></i> GPU
+                    </div>
+                    <div class="spec-value">
+                        AMD Radeon Graphics (Vega 6).
+                    </div>
+                </div>
+
+                <div class="spec-row">
+                    <div class="spec-label">
+                        <i class="fa-solid fa-memory"></i> RAM
+                    </div>
+                    <div class="spec-value">
+                        DDR4, umumnya 8 GB, dapat di-upgrade hingga 64 GB sesuai konfigurasi perangkat.
+                    </div>
+                </div>
+
+                <div class="spec-row">
+                    <div class="spec-label">
+                        <i class="fa-solid fa-hard-drive"></i> SSD
+                    </div>
+                    <div class="spec-value">
+                        M.2 NVMe PCIe Gen 3 x4, umumnya berkapasitas 256 GB.
+                    </div>
+                </div>
+
+                <div class="spec-row">
+                    <div class="spec-label">
+                        <i class="fa-solid fa-display"></i> Layar
+                    </div>
+                    <div class="spec-value">
+                        14 inci Full HD (1920 × 1080), IPS.
+                    </div>
+                </div>
+
+                <div class="spec-row">
+                    <div class="spec-label">
+                        <i class="fa-solid fa-battery-half"></i> Baterai
+                    </div>
+                    <div class="spec-value">
+                        45,6 Wh. Berat sekitar 1,41 kg.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CATATAN -->
+        <div class="note">
+            <i class="fa-solid fa-circle-info"></i>
+
+            <div>
+                <strong>Catatan Spesifikasi</strong>
+                Spesifikasi di atas merupakan informasi untuk varian yang
+                dibahas pada halaman ini. Konfigurasi RAM, SSD, layar, dan
+                komponen lainnya dapat berbeda menurut varian produk.
+                Periksa kembali spesifikasi pada sumber resmi Axioo sebelum membeli.
+            </div>
+        </div>
+
+        <!-- TAUTAN PRODUK LAIN -->
+        <h2 class="other-title">Jelajahi Seri Laptop Lainnya</h2>
+
+        <div class="other-products">
+
+            <a href="axioo hype.html" class="other-card">
+                <i class="fa-solid fa-bolt"></i>
+                AXIOO HYPE
+            </a>
+
+            <a href="axioo z.html" class="other-card">
+                <i class="fa-solid fa-laptop"></i>
+                AXIOO Z
+            </a>
+
+            <a href="axioo saga.html" class="other-card">
+                <i class="fa-solid fa-briefcase"></i>
+                AXIOO SAGA
+            </a>
+
+            <a href="axioo pongoo.html" class="other-card">
+                <i class="fa-solid fa-gamepad"></i>
+                AXIOO PONGO
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+
+            <div class="footer-brand">
+                <h2>
+                    <i class="fa-solid fa-laptop"></i>
+                    AXIOO STORE
+                </h2>
+
+                <p>
+                    Temukan berbagai seri laptop Axioo dengan desain modern
+                    dan pilihan spesifikasi untuk kebutuhan belajar,
+                    bekerja, produktivitas, serta hiburan.
+                </p>
+            </div>
+
+            <div class="footer-info">
+                <h3>Informasi Pembuat</h3>
+
+                <p>
+                    <i class="fa-solid fa-user"></i>
+                    Muhammad Luthfie Hiqmah
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-id-card"></i>
+                    NIM: 2657201028
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Program Studi Sistem Informasi
+                </p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 <strong>AXIOO STORE</strong>.
+            Dibuat oleh Muhammad Luthfie Hiqmah.
+            All Rights Reserved.
+        </div>
+    </footer>
+
+</div>
+</body>
+</html>
